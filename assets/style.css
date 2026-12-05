@@ -57,3 +57,23 @@
   .snack-ingredients { margin: 16px 0; }
   .snack-ingredients > div { padding: 0; }
 }
+
+.snack-shortcuts { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-bottom: 1rem; }
+.snack-shortcuts a { display: inline-flex; align-items: center; min-height: 44px; color: var(--wine); }
+.snack-guide { max-width: 820px; margin-bottom: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.snack-guide h3 { font-size: 1.5rem; }
+.snack-wines, .snack-shopping { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; margin: 1.25rem 0; }
+.snack-wines section { padding: clamp(1.1rem, 3vw, 1.75rem); background: #eeeee2; }
+.snack-wines section + section { background: #f2e6e2; }
+.snack-wines .eyebrow { margin: 0; }
+.snack-shopping section { padding: 1rem; border: 1px solid var(--line); }
+.snack-shopping h3 { margin-top: 0; }
+.snack-shopping ul { list-style: none; padding: 0; margin: 0; }
+.snack-shopping li + li { border-top: 1px solid var(--line); }
+.snack-shopping label { display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .35rem 0; cursor: pointer; }
+.snack-shopping input { flex: 0 0 auto; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--wine); }
+.snack-shopping input:checked + span { text-decoration: line-through; color: var(--muted); }
+@media print {
+  .snack-shortcuts { display: none; }
+  .snack-wines section, .snack-shopping section { break-inside: avoid; }
+}
