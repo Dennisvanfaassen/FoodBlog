@@ -1,0 +1,58 @@
+.christmas-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 clamp(22px, 5vw, 70px) 3rem;
+}
+#menukaart { border-top: 1px solid var(--line); padding-top: 2rem; }
+#menukaart > p, .menu-intro { max-width: 69ch; }
+.serving-tools { margin: 1.5rem 0; }
+.serving-tools small { color: var(--muted); }
+#porties { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; border: 0; margin: 0 0 .4rem; }
+#porties legend { font-weight: 650; font-size: .94rem; padding: 0; margin-bottom: .45rem; }
+#porties label { display: flex; align-items: center; gap: .4rem; padding: .5rem .85rem; min-height: 44px; cursor: pointer; border: 1px solid var(--line); }
+#porties label:has(:checked) { border-color: var(--wine); background: #f3e8e7; }
+#porties input { accent-color: var(--wine); }
+.menu-cards, .kitchen-plan { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.menu-card { background: #f1e7e4; border-top: 3px solid var(--wine); padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; }
+.menu-card:nth-child(2) { background: #f3eadc; border-color: #9c714e; }
+.menu-card:nth-child(3) { background: #ebeee2; border-color: var(--olive); }
+.menu-card:nth-child(4) { background: #e7eceb; border-color: #597578; }
+.menu-card h3 { font-size: clamp(1.6rem, 3vw, 2.15rem); margin: 0; }
+.menu-card h3 a { text-decoration: none; }
+.menu-card h3 a:hover { text-decoration: underline; }
+.menu-card dl { font-size: .92rem; margin: 1rem 0 1.5rem; }
+.menu-card dl div { display: grid; grid-template-columns: 3.3rem 1fr; gap: .3rem; padding-top: .35rem; }
+.menu-card dt { font-weight: 650; }
+.menu-card dd { margin: 0; }
+.menu-jump { margin: auto 0 0; padding-top: .8rem; border-top: 1px solid #0002; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; font-size: .86rem; }
+.menu-jump a, .back { color: var(--wine); }
+.menu-recipes { margin-top: clamp(55px, 9vw, 110px); padding-top: 2rem; border-top: 2px solid var(--wine); }
+.menu-recipes h2 { margin: .25rem 0 1rem; }
+.kitchen-plan { background: #eeeee2; gap: 1.5rem; padding: clamp(18px, 3vw, 30px); margin: 1.5rem 0 2rem; }
+.kitchen-plan h3 { font-size: 1.38rem; margin: 0 0 .6rem; }
+.kitchen-plan p, .pantry p { margin: 0; font-size: .95rem; }
+.course { border-top: 1px solid var(--line); margin: 2.5rem 0; padding-top: 1.4rem; }
+.course .eyebrow { margin-bottom: .4rem; }
+.course h3 { margin: .3rem 0 1.1rem; }
+.course-grid { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
+.pantry { background: #f1ede4; padding: 1.1rem 1.25rem; font-size: .92rem; }
+.pantry h4 { margin: 0; font-size: 1rem; }
+.pantry h4 small { display: block; font-weight: 400; color: var(--muted); }
+.pantry ul, .method { margin: .6rem 0 0; padding-left: 1.24rem; }
+.pantry p { border-top: 1px solid var(--line); padding-top: .75rem; margin-top: .75rem; }
+.method { margin-top: 0; }
+.method li { margin-bottom: .75rem; padding-left: .3rem; }
+.method li::marker { color: var(--wine); font-weight: 650; }
+.temperature-note { margin: 3rem 0 0; }
+@media (max-width: 700px) {
+  .menu-cards, .kitchen-plan, .course-grid { grid-template-columns: 1fr; }
+  .course h3 { font-size: 1.7rem; }
+}
+@media print {
+  .christmas-wrap { padding: 0; }
+  .serving-tools, .back, .menu-jump, .temperature-note, .snack-hero .button { display: none; }
+  .menu-recipes { break-before: page; margin: 0; border: 0; }
+  .course { break-inside: avoid; margin: 1rem 0; }
+  .kitchen-plan, .course-grid { display: grid; }
+  .course-grid { grid-template-columns: 1fr 2fr; }
+}
